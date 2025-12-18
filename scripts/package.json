@@ -1,0 +1,23 @@
+{
+  "name": "btcd-scripts",
+  "version": "1.0.0",
+  "description": "Deployment and demo scripts for BTC-backed stablecoin",
+  "type": "module",
+  "scripts": {
+    "deploy": "ts-node deploy.ts",
+    "demo": "ts-node demo-flow.ts",
+    "setup": "ts-node setup-chainhook.ts"
+  },
+  "dependencies": {
+    "@stacks/network": "^6.13.0",
+    "@stacks/transactions": "^6.13.0",
+    "@stacks/encryption": "^6.13.0",
+    "dotenv": "^16.3.1",
+    "chalk": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.2",
+    "ts-node": "^10.9.1"
+  }
+}

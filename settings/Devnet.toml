@@ -1,0 +1,65 @@
+[network]
+name = "devnet"
+
+[accounts.deployer]
+mnemonic = "twice particular affair smile emerge adjust pod busy soup heap increase rotate naive neither shaft impose hero change like vapor north essay"
+balance = 10_000_000_000_000
+
+[accounts.wallet_1]
+mnemonic = "sell invite acquire kitten bamboo drastic jelly vivid peace spawn twice guilt pave pen trash pretty park cube fragile unaware remain midnight betray rebuild"
+balance = 10_000_000_000_000
+
+[accounts.wallet_2]
+mnemonic = "hold excess usual excess ring elephant install account animal idle reject alarm concert wheel wire cash canoe screen hybrid drill throw review supreme lens"
+balance = 10_000_000_000_000
+
+[accounts.wallet_3]
+mnemonic = "cycle puppy glare enroll cost improve round school rather castle nest rubber deliver grape wealth danger focus oak ensure praise stove valve type congress"
+balance = 10_000_000_000_000
+
+[accounts.relayer]
+mnemonic = "explain tourism dial claim material relief spot develop swarm aware credit engage near library deputy grab similar seek engage"
+balance = 10_000_000_000_000
+
+[accounts.oracle]
+mnemonic = "parent concert ghost surprise nuclear urban neutral silver strike alien obtain eternal fabric obvious level"
+balance = 10_000_000_000_000
+
+[accounts.liquidator]
+mnemonic = "ability marine mother trophy hero glide pilot beach midnight slush field concert shallow volcano"
+balance = 10_000_000_000_000
+
+[devnet]
+disable_stacks_explorer = false
+disable_stacks_api = false
+disable_bitcoin_explorer = true
+enable_subnet_node = false
+# stacks_node_image_url = "quay.io/hirosystems/stacks-node:devnet"
+# stacks_api_image_url = "hirosystems/stacks-blockchain-api:latest"
+# bitcoin_node_image_url = "quay.io/hirosystems/bitcoind:devnet"
+bitcoin_controller_block_time = 30_000
+epoch_2_0 = 100
+epoch_2_05 = 100
+epoch_2_1 = 101
+epoch_2_2 = 102
+epoch_2_3 = 103
+epoch_2_4 = 104
+epoch_2_5 = 108
+epoch_3_0 = 144
+pox_2_activation = 120
+
+# For Chainhook integration
+[devnet.chainhook]
+enabled = false
+# chainhook_image_url = "hirosystems/chainhook:latest"
+
+[[devnet.plan.batches]]
+id = 0
+transactions = [
+  { emulated-contract-publish = { contract-name = "access", emulated-sender = "deployer", path = "contracts/access.clar" }},
+  { emulated-contract-publish = { contract-name = "oracle", emulated-sender = "deployer", path = "contracts/oracle.clar" }},
+  { emulated-contract-publish = { contract-name = "stablecoin", emulated-sender = "deployer", path = "contracts/stablecoin.clar" }},
+  { emulated-contract-publish = { contract-name = "fees", emulated-sender = "deployer", path = "contracts/fees.clar" }},
+  { emulated-contract-publish = { contract-name = "vaults", emulated-sender = "deployer", path = "contracts/vaults.clar" }},
+  { emulated-contract-publish = { contract-name = "liquidations", emulated-sender = "deployer", path = "contracts/liquidations.clar" }},
+]

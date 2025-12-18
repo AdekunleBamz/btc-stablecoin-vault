@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build outputs
+build/
+coverage/
+
+# Clarinet
+.cache/
+.requirements/
+
+# Deployment artifacts (keep example but not real deployments)
+scripts/deployment.json
+
+# Database
+*.db
+*.sqlite
+
+# Keys (NEVER commit real keys)
+*.pem
+*.key
+*_key

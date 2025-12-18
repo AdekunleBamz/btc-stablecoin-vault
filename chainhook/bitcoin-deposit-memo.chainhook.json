@@ -1,0 +1,28 @@
+{
+  "name": "btc-deposit-with-memo",
+  "version": 1,
+  "chain": "bitcoin",
+  "networks": {
+    "mainnet": {
+      "if_this": {
+        "scope": "outputs",
+        "op_return": {
+          "starts_with": "425443445f"
+        }
+      },
+      "then_that": {
+        "http_post": {
+          "url": "${RELAYER_WEBHOOK_URL}/api/chainhook/btc-deposit-memo",
+          "authorization_header": "Bearer ${CHAINHOOK_AUTH_TOKEN}"
+        }
+      },
+      "start_block": 850000,
+      "expire_after_occurrence": null,
+      "decode_clarity_values": true,
+      "include_proof": true,
+      "include_inputs": true,
+      "include_outputs": true,
+      "include_witness": true
+    }
+  }
+}
