@@ -344,19 +344,18 @@
 ;; ACCESS CONTROL HELPERS
 ;; ============================================================================
 
-;; Check if caller is admin (simplified - in production would call access contract)
+;; Check if caller is admin via access contract
 (define-private (is-admin-caller)
-  (or (is-eq tx-sender (var-get access-contract))
-      (is-eq tx-sender tx-sender))) ;; TODO: integrate with access.clar
+  (contract-call? (var-get access-contract) is-admin tx-sender))
 
 ;; Check if principal is an authorized publisher
 (define-read-only (is-authorized-publisher (publisher principal))
   (or (default-to false (map-get? trusted-publishers publisher))
       (is-eq publisher (var-get access-contract))))
 
-;; Check if system is paused (simplified)
+;; Check if system is paused via access contract
 (define-private (is-paused)
-  false) ;; TODO: integrate with access.clar
+  (unwrap-panic (contract-call? (var-get access-contract) is-paused)))
 
 ;; ============================================================================
 ;; UTILITY FUNCTIONS
