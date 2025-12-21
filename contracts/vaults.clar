@@ -470,7 +470,7 @@
   (match (map-get? vaults vault-id)
     vault
       (let (
-        (btc-price (default-to u0 (get-btc-price-unsafe)))
+        (btc-price (get-btc-price-unsafe))
         (collateral-value (calculate-collateral-value (get collateral vault) btc-price))
         (ratio (if (> (get debt vault) u0)
                    (calculate-ratio collateral-value (get debt vault))
@@ -495,20 +495,20 @@
   (match (map-get? vaults vault-id)
     vault
       (let (
-        (btc-price (default-to u0 (get-btc-price-unsafe)))
+        (btc-price (get-btc-price-unsafe))
         (collateral-value (calculate-collateral-value (get collateral vault) btc-price))
       )
         (if (> (get debt vault) u0)
-            (some (calculate-ratio collateral-value (get debt vault)))
-            none))
-    none))
+            (calculate-ratio collateral-value (get debt vault))
+            u0))
+    u0))
 
 ;; Check if vault is liquidatable
 (define-read-only (is-liquidatable (vault-id uint))
   (match (map-get? vaults vault-id)
     vault
       (let (
-        (btc-price (default-to u0 (get-btc-price-unsafe)))
+        (btc-price (get-btc-price-unsafe))
         (collateral-value (calculate-collateral-value (get collateral vault) btc-price))
         (ratio (calculate-ratio collateral-value (get debt vault)))
       )
@@ -539,7 +539,7 @@
 ;; Get global system health
 (define-read-only (get-system-health)
   (let (
-    (btc-price (default-to u0 (get-btc-price-unsafe)))
+    (btc-price (get-btc-price-unsafe))
     (total-col (var-get total-collateral))
     (total-dbt (var-get total-debt))
     (collateral-value (calculate-collateral-value total-col btc-price))

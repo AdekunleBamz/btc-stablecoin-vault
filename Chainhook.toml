@@ -1,0 +1,25 @@
+[storage]
+working_dir = "cache"
+
+# HTTP API for dynamic predicate registration
+[http_api]
+http_port = 20456
+database_uri = "redis://localhost:6379/"
+
+[network]
+mode = "testnet"
+bitcoind_rpc_url = "http://localhost:18332"
+bitcoind_rpc_username = "devnet"
+bitcoind_rpc_password = "devnet"
+
+# Use Bitcoin ZMQ directly instead of Stacks node
+bitcoind_zmq_url = "tcp://0.0.0.0:28332"
+
+[limits]
+max_number_of_bitcoin_predicates = 100
+max_number_of_concurrent_bitcoin_scans = 10
+max_number_of_stacks_predicates = 10
+max_number_of_concurrent_stacks_scans = 10
+max_number_of_processing_threads = 4
+max_number_of_networking_threads = 4
+max_caching_memory_size_mb = 2000

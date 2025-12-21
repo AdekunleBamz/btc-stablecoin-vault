@@ -1,0 +1,27 @@
+{
+  "uuid": "btc-deposit-memo-001",
+  "name": "btc-deposit-with-memo",
+  "version": 1,
+  "chain": "bitcoin",
+  "networks": {
+    "testnet": {
+      "if_this": {
+        "scope": "outputs",
+        "op_return": {
+          "starts_with": "425443445f"
+        }
+      },
+      "then_that": {
+        "http_post": {
+          "url": "http://localhost:3000/api/chainhook/btc-deposit-memo",
+          "authorization_header": "Bearer dev-chainhook-token-12345"
+        }
+      },
+      "start_block": 2500000,
+      "include_proof": true,
+      "include_inputs": true,
+      "include_outputs": true,
+      "include_witness": true
+    }
+  }
+}

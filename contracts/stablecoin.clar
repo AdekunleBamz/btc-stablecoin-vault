@@ -100,10 +100,8 @@
     ;; Execute transfer
     (try! (transfer-internal amount sender recipient))
     
-    ;; Print memo if provided
-    (match memo
-      memo-data (print {event: "transfer", from: sender, to: recipient, amount: amount, memo: memo-data})
-      (print {event: "transfer", from: sender, to: recipient, amount: amount}))
+    ;; Print transfer event (memo is optional, use none if not provided)
+    (print {event: "transfer", from: sender, to: recipient, amount: amount, memo: memo})
     
     (ok true)))
 
@@ -151,6 +149,8 @@
 ;; Internal mint function
 (define-private (mint-internal (amount uint) (recipient principal))
   (let ((recipient-balance (default-to u0 (map-get? balances recipient))))
+    ;; Validate amount (establishes error type for try! compatibility)
+    (asserts! (> amount u0) ERR-INVALID-AMOUNT)
     ;; Update balance
     (map-set balances recipient (+ recipient-balance amount))
     ;; Update total supply

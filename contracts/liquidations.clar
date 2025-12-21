@@ -322,7 +322,7 @@
   (match (get-vault-data vault-id)
     vault-info
       (let (
-        (btc-price (default-to u0 (get-btc-price-unsafe)))
+        (btc-price (get-btc-price-unsafe))
         (collateral-value (calculate-collateral-value (get collateral vault-info) btc-price))
         (ratio (calculate-ratio collateral-value (get debt vault-info)))
       )
@@ -349,7 +349,7 @@
   (match (get-vault-data vault-id)
     vault-info
       (let (
-        (btc-price (default-to u0 (get-btc-price-unsafe)))
+        (btc-price (get-btc-price-unsafe))
         (max-repayable (/ (* (get debt vault-info) (var-get close-factor)) BPS))
         (actual-repay (if (< repay-amount max-repayable) repay-amount max-repayable))
         (collateral-seize (calculate-seize-amount actual-repay btc-price))
