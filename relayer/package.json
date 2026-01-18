@@ -2,6 +2,7 @@
   "name": "btcd-chainhook-relayer",
   "version": "1.0.0",
   "description": "Chainhook relayer service for BTC-backed stablecoin system",
+  "author": "Adekunle Bamz",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
