@@ -16,7 +16,7 @@ import {
   bufferCV,
   TxBroadcastResult,
   cvToValue,
-  fetchCallReadOnlyFunction,
+  callReadOnlyFunction,
 } from '@stacks/transactions';
 import { StacksNetwork, StacksMainnet, StacksTestnet } from '@stacks/network';
 import { config } from './config';
@@ -81,8 +81,8 @@ export async function creditCollateral(
     const transaction = await makeContractCall(txOptions);
     logger.info('Transaction created', { txId: transaction.txid() });
 
-    const result = await broadcastTransaction({ transaction, network });
-    
+    const result = await broadcastTransaction(transaction, network);
+
     if ('error' in result) {
       logger.error('Transaction broadcast failed', { error: result.error, reason: result.reason });
       throw new Error(`Broadcast failed: ${result.error} - ${result.reason}`);
@@ -112,7 +112,7 @@ export async function isTxProcessed(btcTxId: string, vout: number): Promise<bool
     voutBuffer.writeUInt32LE(vout, 0);
     const combinedBuffer = Buffer.concat([txIdBuffer, voutBuffer]);
 
-    const result = await fetchCallReadOnlyFunction({
+    const result = await callReadOnlyFunction({
       contractAddress: config.contracts.vaultsAddress,
       contractName: config.contracts.vaultsName,
       functionName: 'is-tx-processed',
@@ -133,7 +133,7 @@ export async function isTxProcessed(btcTxId: string, vout: number): Promise<bool
  */
 export async function getVault(vaultId: number): Promise<any> {
   try {
-    const result = await fetchCallReadOnlyFunction({
+    const result = await callReadOnlyFunction({
       contractAddress: config.contracts.vaultsAddress,
       contractName: config.contracts.vaultsName,
       functionName: 'get-vault',
@@ -154,7 +154,7 @@ export async function getVault(vaultId: number): Promise<any> {
  */
 export async function getUserVaults(userAddress: string): Promise<number[]> {
   try {
-    const result = await fetchCallReadOnlyFunction({
+    const result = await callReadOnlyFunction({
       contractAddress: config.contracts.vaultsAddress,
       contractName: config.contracts.vaultsName,
       functionName: 'get-user-vaults',
@@ -175,10 +175,11 @@ export async function getUserVaults(userAddress: string): Promise<number[]> {
  */
 export async function getSystemParams(): Promise<any> {
   try {
-    const result = await fetchCallReadOnlyFunction({
+    const result = await callReadOnlyFunction({
       contractAddress: config.contracts.vaultsAddress,
       contractName: config.contracts.vaultsName,
       functionName: 'get-system-params',
+      functionArgs: [],
       network,
       senderAddress: config.stacks.relayerAddress,
     });

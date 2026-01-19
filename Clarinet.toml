@@ -6,9 +6,6 @@ authors = []
 telemetry = false
 cache_dir = "./.cache"
 
-# Boot contracts from mainnet/testnet
-# [project.boot_contracts]
-
 [contracts.access]
 path = "contracts/access.clar"
 
@@ -17,7 +14,6 @@ path = "contracts/oracle.clar"
 
 [contracts.stablecoin]
 path = "contracts/stablecoin.clar"
-depends_on = []
 
 [contracts.fees]
 path = "contracts/fees.clar"
@@ -30,11 +26,8 @@ depends_on = ["oracle", "stablecoin", "fees", "access"]
 path = "contracts/liquidations.clar"
 depends_on = ["vaults", "stablecoin", "oracle", "fees"]
 
-# Repl configuration
-[repl]
-costs_version = 2
-parser_version = 2
-analysis = { passes = ["check_checker"] }
+[repl.analysis]
+passes = ["check_checker"]
 
 [repl.analysis.check_checker]
 strict = false

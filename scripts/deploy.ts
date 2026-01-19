@@ -13,20 +13,42 @@ import {
   PostConditionMode,
 } from '@stacks/transactions';
 import { StacksNetwork, StacksTestnet, StacksMainnet } from '@stacks/network';
+import { generateWallet } from '@stacks/wallet-sdk';
 import * as fs from 'fs';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+
+// ES Module __dirname equivalent
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
 // Configuration
-const NETWORK = process.env.STACKS_NETWORK || 'testnet';
-const DEPLOYER_KEY = process.env.DEPLOYER_PRIVATE_KEY || '';
+const NETWORK = process.env.STACKS_NETWORK || 'mainnet';
+const DEPLOYER_MNEMONIC = process.env.DEPLOYER_PRIVATE_KEY || '';
 const DEPLOYER_ADDRESS = process.env.DEPLOYER_ADDRESS || '';
 
-if (!DEPLOYER_KEY) {
-  console.error('❌ DEPLOYER_PRIVATE_KEY not set in environment');
+if (!DEPLOYER_MNEMONIC) {
+  console.error('DEPLOYER_PRIVATE_KEY (mnemonic) not set in environment');
   process.exit(1);
+}
+
+// Derive private key from mnemonic
+async function getPrivateKey(): Promise<string> {
+  // Check if it's already a hex key (64 chars)
+  if (/^[0-9a-fA-F]{64}$/.test(DEPLOYER_MNEMONIC)) {
+    return DEPLOYER_MNEMONIC;
+  }
+  
+  // Otherwise treat as mnemonic
+  const wallet = await generateWallet({
+    secretKey: DEPLOYER_MNEMONIC,
+    password: '',
+  });
+  
+  return wallet.accounts[0].stxPrivateKey;
 }
 
 // Network setup
@@ -56,15 +78,16 @@ interface DeploymentResult {
 async function deployContract(
   contractName: string,
   sourceCode: string,
-  nonce: bigint
+  nonce: bigint,
+  privateKey: string
 ): Promise<DeploymentResult> {
-  console.log(`\n📦 Deploying ${contractName}...`);
+  console.log(`\nDeploying ${contractName}...`);
 
   try {
     const deployTx = await makeContractDeploy({
       contractName,
       codeBody: sourceCode,
-      senderKey: DEPLOYER_KEY,
+      senderKey: privateKey,
       network,
       anchorMode: AnchorMode.Any,
       postConditionMode: PostConditionMode.Allow,
@@ -74,10 +97,10 @@ async function deployContract(
 
     console.log(`   Transaction ID: ${deployTx.txid()}`);
 
-    const result = await broadcastTransaction({ transaction: deployTx, network });
+    const result = await broadcastTransaction(deployTx, network);
 
     if ('error' in result) {
-      console.error(`   ❌ Broadcast failed: ${result.error}`);
+      console.error(`   Broadcast failed: ${result.error}`);
       return {
         contractName,
         txId: deployTx.txid(),
@@ -86,14 +109,14 @@ async function deployContract(
       };
     }
 
-    console.log(`   ✅ Broadcast successful: ${result.txid}`);
+    console.log(`   Broadcast successful: ${result.txid}`);
     return {
       contractName,
       txId: result.txid,
       success: true,
     };
   } catch (error: any) {
-    console.error(`   ❌ Deployment failed: ${error.message}`);
+    console.error(`   Deployment failed: ${error.message}`);
     return {
       contractName,
       txId: '',
@@ -112,11 +135,16 @@ async function getAccountNonce(): Promise<bigint> {
 }
 
 async function main() {
-  console.log('🚀 BTC-Backed Stablecoin Contract Deployment');
+  console.log('BTC-Backed Stablecoin Contract Deployment');
   console.log('============================================');
   console.log(`Network: ${NETWORK}`);
   console.log(`Deployer: ${DEPLOYER_ADDRESS}`);
   console.log(`API URL: ${network.coreApiUrl}`);
+
+  // Derive private key from mnemonic
+  console.log('Deriving private key from mnemonic...');
+  const privateKey = await getPrivateKey();
+  console.log('Private key derived successfully');
 
   const results: DeploymentResult[] = [];
   let nonce = await getAccountNonce();
@@ -125,7 +153,7 @@ async function main() {
     const contractPath = path.join(__dirname, '..', 'contracts', contract.file);
     
     if (!fs.existsSync(contractPath)) {
-      console.error(`❌ Contract file not found: ${contractPath}`);
+      console.error(`Contract file not found: ${contractPath}`);
       results.push({
         contractName: contract.name,
         txId: '',
@@ -136,7 +164,7 @@ async function main() {
     }
 
     const sourceCode = fs.readFileSync(contractPath, 'utf8');
-    const result = await deployContract(contract.name, sourceCode, nonce);
+    const result = await deployContract(contract.name, sourceCode, nonce, privateKey);
     results.push(result);
 
     if (result.success) {

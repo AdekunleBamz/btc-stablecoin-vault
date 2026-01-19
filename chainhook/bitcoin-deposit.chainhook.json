@@ -1,4 +1,5 @@
 {
+  "uuid": "btc-deposit-monitor-001",
   "name": "btc-deposit-monitor",
   "version": 1,
   "chain": "bitcoin",
@@ -18,7 +19,6 @@
       },
       "start_block": 850000,
       "expire_after_occurrence": null,
-      "decode_clarity_values": true,
       "include_proof": true,
       "include_inputs": true,
       "include_outputs": true,
@@ -39,7 +39,6 @@
       },
       "start_block": 2500000,
       "expire_after_occurrence": null,
-      "decode_clarity_values": true,
       "include_proof": true,
       "include_inputs": true,
       "include_outputs": true,

@@ -41,3 +41,14 @@ scripts/deployment.json
 *.pem
 *.key
 *_key
+
+# Chainhook cache
+cache/
+
+# Relayer data
+relayer/data/
+relayer/.env
+
+# Deployment results (sensitive)
+scripts/initialization.json
+scripts/redeploy-results.json

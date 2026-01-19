@@ -135,7 +135,7 @@
         (/ numerator denominator))))
 
 ;; Calculate compound interest (optional - more accurate but complex)
-;; Uses approximation: (1 + r)^n ≈ 1 + n*r for small r
+;; Uses approximation: (1 + r)^n ~= 1 + n*r for small r
 (define-read-only (calculate-compound-fee (principal uint) (blocks uint))
   ;; For simplicity, using simple interest
   ;; Can be upgraded to compound formula later
