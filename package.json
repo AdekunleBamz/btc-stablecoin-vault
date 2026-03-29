@@ -1,0 +1,46 @@
+{
+  "name": "btc-stablecoin-vault",
+  "version": "1.0.0",
+  "description": "A decentralized, over-collateralized stablecoin pegged to USD, backed by Bitcoin on the Stacks blockchain",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "relayer",
+    "scripts",
+    "tests"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../relayer && npm install && cd ../scripts && npm install && cd ../tests && npm install",
+    "dev:relayer": "cd relayer && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:relayer": "cd relayer && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "cd tests && npm test",
+    "test:contracts": "clarinet test",
+    "check:contracts": "clarinet check",
+    "lint": "cd relayer && npm run lint",
+    "deploy": "cd scripts && npm run deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phessophissy/btc-stablecoin-vault.git"
+  },
+  "keywords": [
+    "bitcoin",
+    "stablecoin",
+    "stacks",
+    "clarity",
+    "defi",
+    "chainhook",
+    "btcd"
+  ],
+  "author": "BTC Stablecoin Vault Contributors",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/phessophissy/btc-stablecoin-vault/issues"
+  },
+  "homepage": "https://github.com/phessophissy/btc-stablecoin-vault#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
